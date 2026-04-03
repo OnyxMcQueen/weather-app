@@ -1,0 +1,23 @@
+/* 1. Remove default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Set a consistent base */
+body {
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+/* 3. Remove list styles (future-proofing) */
+ul, ol {
+  list-style: none;
+}
+
+/* 4. Remove default link styling */
+a {
+  text-decoration: none;
+  color: inherit;
+}
