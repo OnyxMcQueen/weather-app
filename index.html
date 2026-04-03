@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Application</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-title">Weatherwise</h1>
+    </header>
+    <main class="app-main">
+      <section class="search-section">
+        <form class="search-form" action="#">
+          <label class="search-label" for="user-weather-input">Search For A City:</label>
+          <input
+            type="text"
+            id="user-weather-input"
+            name="user-weather-input"
+            class="search-input"
+            placeholder="Search for weather..."
+          />
+          <button class="search-button" type="submit">Submit</button>
+        </form>
+      </section>
+      <section class="weather-section">
+        <div class="weather-location">
+          <p class="location-text">New York</p>
+        </div>
+        <div class="weather-temp">
+          <p class="temp-text">72°F</p>
+        </div>
+        <div class="weather-details">
+          <p class="condition-text">Cloudy</p>
+          <div class="temp-range">
+            <p class="low-temp">Low: <span>65</span></p>
+            <p class="high-temp">High: <span>78</span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
