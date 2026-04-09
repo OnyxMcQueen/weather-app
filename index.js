@@ -2,6 +2,12 @@ const API_KEY = "PDR7TLT7FA4CJ28CUJX3FG5NF";
 
 const form = document.querySelector('.search-form');
 
+const locEl = document.querySelector('.location-text');
+const tempEl = document.querySelector('.temp-text');
+const conditionEl = document.querySelector('.condition-text');
+const lowSpanEl = document.querySelector('.low-temp span');
+const highSpanEl = document.querySelector('.high-temp span');
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -13,9 +19,9 @@ form.addEventListener('submit', async (event) => {
   try {
     const rawWeatherData = await getWeatherData(location);
     const formattedWeatherData = formatWeatherData(rawWeatherData);
-    console.log(formattedWeatherData);
+    renderWeatherCard(formattedWeatherData);
   } catch (err){
-    console.err(err);
+    console.error(err);
   }
 
 })
@@ -40,7 +46,7 @@ async function getWeatherData(location){
 
 function formatWeatherData(rawWeatherDataObject){
   const formattedWeatherObject = {
-    location: rawWeatherDataObject.resolvedAddress,
+    location: rawWeatherDataObject.resolvedAddress.split(",")[0].trim(),
     condition: rawWeatherDataObject.currentConditions.conditions.split(',')[0].trim(),
     temp: Math.round(rawWeatherDataObject.currentConditions.temp),
     high: Math.round(rawWeatherDataObject.days[0].tempmax),
@@ -48,4 +54,12 @@ function formatWeatherData(rawWeatherDataObject){
   }
 
   return formattedWeatherObject;
+}
+
+function renderWeatherCard(formattedWeatherData){
+  locEl.textContent = formattedWeatherData.location;
+  tempEl.textContent = formattedWeatherData.temp;
+  conditionEl.textContent = formattedWeatherData.condition;
+  lowSpanEl.textContent = formattedWeatherData.low;
+  highSpanEl.textContent = formattedWeatherData.high;
 }
