@@ -20,6 +20,7 @@ form.addEventListener('submit', async (event) => {
     const rawWeatherData = await getWeatherData(location);
     const formattedWeatherData = formatWeatherData(rawWeatherData);
     renderWeatherCard(formattedWeatherData);
+    form.reset();
   } catch (err){
     console.error(err);
   }
