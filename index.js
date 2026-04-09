@@ -12,9 +12,10 @@ form.addEventListener('submit', async (event) => {
 
   try {
     const rawWeatherData = await getWeatherData(location);
-    console.log(rawWeatherData);
+    const formattedWeatherData = formatWeatherData(rawWeatherData);
+    console.log(formattedWeatherData);
   } catch (err){
-    console.log(err);
+    console.err(err);
   }
 
 })
@@ -35,4 +36,16 @@ async function getWeatherData(location){
 
   const weatherData = await response.json();
   return weatherData;
+}
+
+function formatWeatherData(rawWeatherDataObject){
+  const formattedWeatherObject = {
+    location: rawWeatherDataObject.resolvedAddress,
+    condition: rawWeatherDataObject.currentConditions.conditions.split(',')[0].trim(),
+    temp: Math.round(rawWeatherDataObject.currentConditions.temp),
+    high: Math.round(rawWeatherDataObject.days[0].tempmax),
+    low: Math.round(rawWeatherDataObject.days[0].tempmin),
+  }
+
+  return formattedWeatherObject;
 }
