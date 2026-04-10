@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather Application</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css" />
     <script src="./index.js" defer></script>
   </head>
   <body>
@@ -14,7 +14,9 @@
     <main class="app-main">
       <section class="search-section">
         <form class="search-form" action="#">
-          <label class="search-label" for="user-weather-input">Search For A City:</label>
+          <label class="search-label" for="user-weather-input"
+            >Search For A City:</label
+          >
           <input
             type="text"
             id="user-weather-input"
@@ -25,6 +27,9 @@
           />
           <button class="search-button" type="submit">Submit</button>
         </form>
+      </section>
+      <section class="loading-section hidden">
+        <p class="loading-text">Loading weather data...</p>
       </section>
       <section class="weather-section">
         <div class="weather-location">
