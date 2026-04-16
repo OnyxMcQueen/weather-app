@@ -105,6 +105,25 @@ a {
   font-weight: 600;
 }
 
+.error-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.error-text {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f5c2c7;
+  background-color: #f8d7da;
+  color: #842029;
+  text-align: center;
+  font-weight: 600;
+}
+
 .weather-section {
   width: 100%;
   max-width: 28rem;

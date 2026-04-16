@@ -3,6 +3,9 @@ const API_KEY = "PDR7TLT7FA4CJ28CUJX3FG5NF";
 const form = document.querySelector('.search-form');
 const loadingEl = document.querySelector('.loading-section');
 
+const errorEl = document.querySelector('.error-section');
+const errorTextEl = document.querySelector('.error-text');
+
 const locEl = document.querySelector('.location-text');
 const tempEl = document.querySelector('.temp-text');
 const conditionEl = document.querySelector('.condition-text');
@@ -17,6 +20,7 @@ form.addEventListener('submit', async (event) => {
 
   if(!location) return;
 
+  hideError();
   showLoading();
 
   try {
@@ -26,6 +30,7 @@ form.addEventListener('submit', async (event) => {
     form.reset();
   } catch (err){
     console.error(err);
+    showError('Could not find that location. Please try again.');
   } finally {
     hideLoading();
   }
@@ -42,6 +47,16 @@ function showLoading(){
 
 function hideLoading(){
   loadingEl.classList.add('hidden');
+}
+
+function showError(message){
+  errorEl.classList.remove('hidden');
+  errorTextEl.textContent = message;
+}
+
+function hideError(){
+  errorEl.classList.add('hidden');
+  errorTextEl.textContent = '';
 }
 
 async function getWeatherData(location){
